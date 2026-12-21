@@ -143,37 +143,38 @@ function ratingCount()
  let obj = snapshot.val()
  for(let key in obj)
  {
-    console.log(obj[key])
+   
     if(obj[key].rating === '1')
     {
         
         ratingObj.one += 1
         const li = document.querySelector("#star_1")
-        li.textContent = `* ${ratingObj.one}`
+       
+        li.textContent = `★ - ${ratingObj.one}`
     }
     else if(obj[key].rating === '2')
     {
         ratingObj.two += 1 
          const li = document.querySelector("#star_2")
-        li.textContent = `** ${ratingObj.two}`
+        li.textContent = `★★ - ${ratingObj.two}`
     }
     else if(obj[key].rating === '3')
     {
         ratingObj.three +=1
          const li = document.querySelector("#star_3")
-        li.textContent = `*** ${ratingObj.three}`
+        li.textContent = `★★★ - ${ratingObj.three}`
     }
     else if(obj[key].rating === '4')
     {
         ratingObj.four +=1
          const li = document.querySelector("#star_4")
-        li.textContent = `**** ${ratingObj.four}`
+        li.textContent = `★★★★ - ${ratingObj.four}`
     }
     else
     {
         ratingObj.five +=1
         const li = document.querySelector("#star_5")
-        li.textContent = `***** ${ratingObj.five}`
+        li.textContent = `★★★★★ - ${ratingObj.five}`
     }
 
  }

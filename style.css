@@ -1,0 +1,110 @@
+body {
+    background: linear-gradient(135deg, #eee7ff, #f8f5ff);
+    font-family: Arial, sans-serif;
+}
+
+.feedback-card {
+    max-width: 650px;
+    width: 100%;
+    border: none;
+    border-radius: 20px;
+    background-color: white;
+}
+
+h1 {
+    color: #6542a6;
+    font-weight: 700;
+}
+
+.subtitle {
+    color: #888;
+    font-size: 15px;
+}
+
+.section-heading {
+    color: #6542a6;
+    font-weight: 600;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.rating-section {
+    background-color: #f6f1ff;
+    padding: 18px;
+    border-radius: 12px;
+}
+
+#overall_rating li {
+    color: #f0a500;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 5px 0;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #444;
+}
+
+.form-control,
+.form-select {
+    border-radius: 9px;
+    padding: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #9671d8;
+    box-shadow: 0 0 0 0.2rem rgba(150, 113, 216, 0.2);
+}
+
+.submit-btn {
+    background-color: #7651b5;
+    color: white;
+    padding: 11px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.submit-btn:hover {
+    background-color: #59388f;
+    color: white;
+}
+
+#feedbackList li {
+    background-color: #f8f6fc;
+    border: 1px solid #eee7f8;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.delete,
+.edit {
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    color: white;
+    cursor: pointer;
+}
+
+.delete {
+    background-color: #dc3545;
+    margin-left: auto;
+}
+
+.edit {
+    background-color: #7651b5;
+}
+
+.delete:hover {
+    background-color: #b02a37;
+}
+
+.edit:hover {
+    background-color: #59388f;
+}
