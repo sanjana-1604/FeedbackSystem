@@ -10,6 +10,7 @@ import {
 import { database } from "./firebase.js";
 let selectedItem = 0
 
+ratingCount()
 createList()
 function getFormData()
 {
@@ -37,7 +38,7 @@ set(newFeedback, {
     rating: data.rating
 })
 .then(() => {
-    console.log("Feedback added successfully");
+    console.log("Item added successfully");
 })
 .catch((error) => {
     console.log(error);
@@ -51,6 +52,8 @@ else{
         rating:data.rating,
     })
 }
+ document.querySelector("#name").value = ""
+document.querySelector("#rating").value=""
 })
 
 function createList()
@@ -94,7 +97,7 @@ ul.addEventListener('click', function(event){
 
     remove(feedbackRef)
         .then(() => {
-            console.log("Feedback deleted successfully");
+            console.log("Item deleted successfully");
         })
         .catch((error) => {
             console.log(error);
@@ -121,9 +124,59 @@ ul.addEventListener('click', function(event){
                 document.querySelector("#name").value = data.name;
                 document.querySelector("#rating").value = data.rating;
             }
-
         })
         .catch(error => console.log(error));       
     }
 })
 
+function ratingCount()
+{
+    let ratingObj = {
+        one:0,
+        two:0,
+        three:0,
+        four:0,
+        five:0,
+    }
+    const feedbackRef = ref(database,"feedback")
+    onValue(feedbackRef, (snapshot)=>{
+ let obj = snapshot.val()
+ for(let key in obj)
+ {
+    console.log(obj[key])
+    if(obj[key].rating === '1')
+    {
+        
+        ratingObj.one += 1
+        const li = document.querySelector("#star_1")
+        li.textContent = `* ${ratingObj.one}`
+    }
+    else if(obj[key].rating === '2')
+    {
+        ratingObj.two += 1 
+         const li = document.querySelector("#star_2")
+        li.textContent = `** ${ratingObj.two}`
+    }
+    else if(obj[key].rating === '3')
+    {
+        ratingObj.three +=1
+         const li = document.querySelector("#star_3")
+        li.textContent = `*** ${ratingObj.three}`
+    }
+    else if(obj[key].rating === '4')
+    {
+        ratingObj.four +=1
+         const li = document.querySelector("#star_4")
+        li.textContent = `**** ${ratingObj.four}`
+    }
+    else
+    {
+        ratingObj.five +=1
+        const li = document.querySelector("#star_5")
+        li.textContent = `***** ${ratingObj.five}`
+    }
+
+ }
+    })
+
+}
